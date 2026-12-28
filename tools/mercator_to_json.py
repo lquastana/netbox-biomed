@@ -10,8 +10,8 @@ colonne Description (labels collés aux valeurs, \xa0) → parsing positionnel.
 Usage :
     python mercator_to_json.py --dir ~/Desktop --date 20260624 --out mercator_biomed.json --report rapport_qualite.md
 
-⚠️ Les mots de passe présents dans Mercator ne sont JAMAIS exportés — ils
-sont seulement comptés dans le rapport qualité.
+⚠️ Un secret trouvé dans un champ libre n'est JAMAIS exporté — il est
+seulement compté dans le rapport qualité.
 """
 import argparse
 import collections
@@ -428,7 +428,7 @@ def main():
         f"- Flux : **{len(flows)}** — chiffrés : {enc.get('oui', 0)}, non chiffrés : {enc.get('non', 0)}, inconnus : {enc.get('?', 0)}",
         '',
         '## ⚠️ Constats de sécurité',
-        f"- **{password_count} mots de passe en clair** dans Mercator (NON importés — à purger de Mercator et à mettre dans LockSelf) ; {login_count} comptes constructeur repris dans `vendor_account`.",
+        f"- **{password_count} secrets dans un champ libre** (NON importés — à purger à la source et à ranger dans le coffre-fort) ; {login_count} comptes constructeur repris dans `vendor_account`.",
         f"- IP publiques : {len(quality['ip_publique'])} — " + '; '.join(quality['ip_publique'][:5]),
         f"- Flux non chiffrés : {enc.get('non', 0)}/{len(flows)}.",
         '',

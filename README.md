@@ -22,7 +22,7 @@ flows and cyber posture.*
   applicatif (M2M `netbox_it_landscape.Application`).
 - **EquipmentFlow** — flux entre deux équipements : protocole (DICOM, HL7,
   ASTM…), type de message, chiffrement, extrémités IP:port (source / EAI /
-  cible), supervision PRTG, procédure de reprise.
+  cible), lien de supervision, procédure de reprise.
 
 ## Tableau de bord cyber
 
@@ -42,7 +42,7 @@ PLUGINS = [..., "netbox_biomed"]
 ## Import Mercator
 
 1. Sur le poste : `python tools/mercator_to_json.py --dir <exports> --out mercator_biomed.json --report rapport_qualite.md`
-   (les mots de passe présents dans Mercator sont **comptés mais jamais exportés**).
+   (tout secret trouvé dans un champ libre est **compté mais jamais exporté**).
 2. Sur l'hôte : `manage.py import_biomed --file mercator_biomed.json [--dry-run]`
    (idempotent : clé `mercator_id` / nom ; IP rattachées à l'IPAM existant).
 
